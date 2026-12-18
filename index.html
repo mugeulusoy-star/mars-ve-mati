@@ -82,7 +82,7 @@ $('#start').textContent=cost?(forgot&&taxi?'Çilingir ve taksi çağır':forgot?
 $('#start').dataset.taxi=cost?String(cost):'';
 tone(392,784,.8)
 }
-function hint(){let i=[11,1,12,0,10,13,2,4,5].find(i=>!done[i]);if(i===12)return show('Banyoya git ve saçlarını kurut.');if(i===13)return show('Çalışma odasında laptopu al.');if(i===11)return show('Duş odasına git ve duşa tıkla.');if(i===10)return show('Banyoya git ve makyajını yap.');show(i===undefined?(done[3]?'Her şey hazır. Antreden çıkabilirsin.':'Antreden anahtarını almayı unutma.'):i===5?(bag?'Paketi tekrar salla ve sesin geldiği dolabı kontrol et.':'Mutfağa gidip mama paketini salla.') : rooms[dest[i]]+' → '+names[i]+(i>=6?' kontrolü':''))}
+function hint(){let i=[11,1,12,0,10,13,2,4,5].find(i=>!done[i]);if(i===12)return show('Banyoya git ve saçlarını kurut.');if(i===13)return show('Çalışma odasında laptopu al.');if(i===11)return show('Duş odasına git ve duşa tıkla.');if(i===10)return show('Banyoya git ve makyajını yap.');show(i<0?'Her şey hazır. Antreden çıkabilirsin.':i===5?(bag?'Paketi tekrar salla ve sesin geldiği dolabı kontrol et.':'Mutfağa gidip mama paketini salla.') : rooms[dest[i]]+' → '+names[i]+(i>=6?' kontrolü':''))}
 function updateAppearance(){
 let mu=$('#mu'),stage=!done[11]?'pijama':!done[1]?'havlu':!done[12]?'islak':!done[0]?'kuru':!done[10]?'stil':'hazir';
 mu.dataset.stage=stage;
